@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///C:/Users/Cie/Downloads/UP_Innovation_Process_Swimlanes_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP Innovation Process: Student and Faculty/REPS Tracks</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: #f8f7f4;
+  color: #1a1a18;
+  padding: 32px 24px 48px;
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #7b1d1d;
+  margin-bottom: 4px;
+}
+.subtitle {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  font-size: 12px;
+  color: #444;
+  align-items: center;
+  background: white;
+  border: 1px solid #e0ddd6;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+.leg-item { display: flex; align-items: center; gap: 6px; }
+.leg-box { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+.leg-student  { background: #e6f1fb; border: 1.5px solid #185fa5; }
+.leg-faculty  { background: #d1f0e4; border: 1.5px solid #0f6e56; }
+.leg-shared   { background: #f0ebfe; border: 1.5px solid #534ab7; }
+.leg-support  { background: #faeeda; border: 1.5px solid #854f0b; }
+.leg-future   { background: #f8f7f4; border: 1.5px dashed #999; }
+
+/* Main grid */
+.swimlane-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header row */
+.lane-headers {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr;
+  gap: 0;
+  margin-bottom: 0;
+}
+.lane-header-phase {
+  background: #f0ede8;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-bottom: none;
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #888;
+  display: flex;
+  align-items: center;
+}
+.lane-header-student {
+  background: #deedfb;
+  border: 1px solid #185fa5;
+  border-right: none;
+  border-bottom: none;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0c447c;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.lane-header-faculty {
+  background: #c4e8d8;
+  border: 1px solid #0f6e56;
+  border-bottom: none;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #044030;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Phase rows */
+.phase-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr;
+  gap: 0;
+  min-height: 80px;
+}
+.phase-row + .phase-row { margin-top: 0; }
+
+.phase-label-cell {
+  background: #f5f3ef;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-top: none;
+  padding: 12px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #999;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 16px;
+}
+
+.student-cell {
+  border: 1px solid #b5d4f4;
+  border-right: none;
+  border-top: none;
+  background: #f5f9fe;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.faculty-cell {
+  border: 1px solid #9fe1cb;
+  border-top: none;
+  background: #f4fbf7;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Shared row spans full width */
+.shared-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0;
+  min-height: 80px;
+}
+.shared-cell {
+  border: 1px solid #c4b8f8;
+  border-top: none;
+  background: #f7f4fe;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Node cards */
+.node {
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.node-title {
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.node-sub {
+  font-size: 11px;
+  opacity: 0.78;
+  line-height: 1.35;
+}
+.n-student {
+  background: #e6f1fb;
+  border: 1px solid #378add;
+  color: #042c53;
+}
+.n-faculty {
+  background: #d1f0e4;
+  border: 1px solid #1d9e75;
+  color: #044030;
+}
+.n-shared {
+  background: #eeebfe;
+  border: 1px solid #7f77dd;
+  color: #26215c;
+}
+.n-support {
+  background: #faeeda;
+  border: 1px solid #ba7517;
+  color: #412402;
+}
+.n-future {
+  background: #f5f5f2;
+  border: 1.5px dashed #aaa;
+  color: #444;
+}
+
+/* Arrow connector */
+.arrow-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 1fr;
+  gap: 0;
+  height: 22px;
+}
+.arrow-phase-spacer {
+  background: #f5f3ef;
+  border-left: 1px solid #ddd;
+  border-right: none;
+}
+.arrow-student-col {
+  background: #f5f9fe;
+  border-left: 1px solid #b5d4f4;
+  border-right: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: #185fa5;
+}
+.arrow-faculty-col {
+  background: #f4fbf7;
+  border-left: 1px solid #9fe1cb;
+  border-right: 1px solid #9fe1cb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: #0f6e56;
+}
+.arrow-shared-col {
+  background: #f7f4fe;
+  border-left: 1px solid #c4b8f8;
+  border-right: 1px solid #c4b8f8;
+  grid-column: 2 / 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: #534ab7;
+}
+
+/* Convergence note */
+.convergence-note {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #534ab7;
+  letter-spacing: 0.5px;
+  padding: 4px 0 2px;
+  opacity: 0.8;
+}
+
+/* Grants row inside faculty cell */
+.grants-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.grants-row .node { flex: 1; min-width: 120px; }
+
+/* Footer */
+.footer {
+  margin-top: 28px;
+  font-size: 11px;
+  color: #999;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .lane-headers, .phase-row, .arrow-row, .shared-row {
+    grid-template-columns: 80px 1fr 1fr;
+  }
+  .lane-header-phase, .phase-label-cell, .arrow-phase-spacer { font-size: 10px; padding: 8px 6px; }
+}
+</style>
+</head>
+<body>
+
+<h1>UP Innovation Process</h1>
+<p class="subtitle">Student track and Faculty/REPS track — from idea to commercialization</p>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-box leg-student"></div> Student track</div>
+  <div class="leg-item"><div class="leg-box leg-faculty"></div> Faculty/REPS track</div>
+  <div class="leg-item"><div class="leg-box leg-shared"></div> Shared / convergence point</div>
+  <div class="leg-item"><div class="leg-box leg-support"></div> Funding support</div>
+  <div class="leg-item"><div class="leg-box leg-future"></div> Future / proposed</div>
+</div>
+
+<div class="swimlane-wrapper">
+
+  <!-- HEADERS -->
+  <div class="lane-headers">
+    <div class="lane-header-phase">Phase</div>
+    <div class="lane-header-student">Student track</div>
+    <div class="lane-header-faculty">Faculty / REPS track</div>
+  </div>
+
+  <!-- PHASE 1: Entry -->
+  <div class="phase-row">
+    <div class="phase-label-cell">Entry point</div>
+    <div class="student-cell">
+      <div class="node n-student">
+        <div class="node-title">Undergraduate coursework</div>
+        <div class="node-sub">ENGG 150, IE 184, BA 198, ABME 10 and others — students develop MVPs and engage industry clients during the semester</div>
+      </div>
+    </div>
+    <div class="faculty-cell">
+      <div class="node n-faculty">
+        <div class="node-title">Graduate thesis / faculty research</div>
+        <div class="node-sub">Faculty, REPS, graduate students; basic and applied research across all UP constituent universities</div>
+      </div>
+      <div class="node n-future">
+        <div class="node-title">Industry challenge intake (proposed)</div>
+        <div class="node-sub">Reverse pitch via AMBAG platform; industry posts challenges matched to UP researchers via capability map</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer"></div>
+    <div class="arrow-student-col">↓</div>
+    <div class="arrow-faculty-col">↓</div>
+  </div>
+
+  <!-- PHASE 2: Idea surfacing -->
+  <div class="phase-row">
+    <div class="phase-label-cell">Idea surfacing</div>
+    <div class="student-cell">
+      <div class="node n-student">
+        <div class="node-title">UP Innovation Awards (student pitch competition)</div>
+        <div class="node-sub">Formerly Innovation Olympics / Gawad Pangulo; pitch competition per CU then inter-CU; semi-finalists receive P120,000; awardees receive P900,000</div>
+      </div>
+    </div>
+    <div class="faculty-cell">
+      <div class="node n-faculty">
+        <div class="node-title">UP Innovation Awards (Faculty/REPS category)</div>
+        <div class="node-sub">Semi-finalists receive P450,000; awardees receive P1,000,000; parallel process to student track under the same UP Innovation Awards program</div>
+      </div>
+      <div class="node n-faculty">
+        <div class="node-title">Invention disclosure</div>
+        <div class="node-sub">Invention Disclosure Incentive (IDI) Award: P40,000 per technology; triggers IP filing and formal entry into TTBDO pipeline</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer"></div>
+    <div class="arrow-student-col">↓</div>
+    <div class="arrow-faculty-col">↓</div>
+  </div>
+
+  <!-- PHASE 3: Assessment -->
+  <div class="phase-row">
+    <div class="phase-label-cell">Readiness assessment</div>
+    <div class="student-cell">
+      <div class="node n-student">
+        <div class="node-title">Coursework output review</div>
+        <div class="node-sub">Faculty evaluates MVP and market validation; strong projects may be incubated at UPSCALE or carried into thesis for further development</div>
+      </div>
+    </div>
+    <div class="faculty-cell">
+      <div class="node n-faculty">
+        <div class="node-title">TRL / IRL assessment</div>
+        <div class="node-sub">iCanvas tool; innovation workbook; prior art search; initial industry mentor interview — determines technology and investment readiness level</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer"></div>
+    <div class="arrow-student-col">↓</div>
+    <div class="arrow-faculty-col">↓</div>
+  </div>
+
+  <!-- PHASE 4: Development -->
+  <div class="phase-row">
+    <div class="phase-label-cell">Development</div>
+    <div class="student-cell">
+      <div class="node n-student">
+        <div class="node-title">Incubation at UPSCALE / thesis continuation</div>
+        <div class="node-sub">Student ventures may enter UPSCALE incubation; others develop prototype further as thesis or capstone project with industry client</div>
+      </div>
+    </div>
+    <div class="faculty-cell">
+      <div class="node n-faculty">
+        <div class="node-title">University Innovation Fellowship (UIF)</div>
+        <div class="node-sub">Assess → Develop MVP → Validate → Customer discovery (40 interviews) → work-financial plan → LOI with industry partner</div>
+      </div>
+      <div class="grants-row">
+        <div class="node n-support">
+          <div class="node-title">Kaagapay grant</div>
+          <div class="node-sub">P300,000 per UIF grantee; increase TRL; fund field testing</div>
+        </div>
+        <div class="node n-support">
+          <div class="node-title">ASCEND bridge fund</div>
+          <div class="node-sub">P13.5M/yr system-wide; pre-commercial development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer"></div>
+    <div class="arrow-student-col">↓</div>
+    <div class="arrow-faculty-col">↓</div>
+  </div>
+
+  <!-- CONVERGENCE: Demo Day -->
+  <div class="convergence-note">▶ Tracks converge at Demo Day</div>
+  <div class="shared-row">
+    <div class="phase-label-cell" style="background:#f0eefe; border-color:#c4b8f8;">Demo Day</div>
+    <div class="shared-cell">
+      <div class="node n-shared">
+        <div class="node-title">Demo Day at UP Innovation Awards (Students + Faculty &amp; REPS)</div>
+        <div class="node-sub">Pitch to industry, investors, and TTBDO panel; validated Letter of Intent (LOI); minimum viable product presented; UP Innovation Awardee: P1M per winning team</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer" style="background:#f0eefe; border-color:#c4b8f8;"></div>
+    <div class="arrow-shared-col">↓</div>
+  </div>
+
+  <!-- CONVERGENCE: IP Filing -->
+  <div class="shared-row">
+    <div class="phase-label-cell" style="background:#f0eefe; border-color:#c4b8f8;">IP filing</div>
+    <div class="shared-cell">
+      <div class="node n-shared">
+        <div class="node-title">Intellectual property filing via TTBDO</div>
+        <div class="node-sub">Patent, utility model, industrial design, trademark, or copyright filed with IPOPhil; 1,443 total IP filings across UP system as of December 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer" style="background:#f0eefe; border-color:#c4b8f8;"></div>
+    <div class="arrow-shared-col">↓</div>
+  </div>
+
+  <!-- CONVERGENCE: Technology Transfer -->
+  <div class="shared-row">
+    <div class="phase-label-cell" style="background:#f0eefe; border-color:#c4b8f8;">Tech transfer</div>
+    <div class="shared-cell">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="node n-shared" style="flex:1; min-width:180px;">
+          <div class="node-title">Industry licensing</div>
+          <div class="node-sub">TLA, RSA, or CRA via TTBDO; 47 active licensed technologies to date across health, agri, ICT, environment, and energy sectors</div>
+        </div>
+        <div class="node n-shared" style="flex:1; min-width:180px;">
+          <div class="node-title">Spinoff formation</div>
+          <div class="node-sub">21 spinoff companies to date (e.g. AgriTIPS, Fish I, Making Technology); TTBDO venture development and acceleration support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer" style="background:#f0eefe; border-color:#c4b8f8;"></div>
+    <div class="arrow-shared-col">↓</div>
+  </div>
+
+  <!-- CONVERGENCE: Scale-up -->
+  <div class="shared-row">
+    <div class="phase-label-cell" style="background:#f0eefe; border-color:#c4b8f8;">Scale-up</div>
+    <div class="shared-cell">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="node n-shared" style="flex:2; min-width:220px;">
+          <div class="node-title">UP scale-up fund / Oblation Venture Fund</div>
+          <div class="node-sub">Target: 70 grantees (25 startups + 45 pre-commercialization projects); P150M BOR-approved budget 2024–2026</div>
+        </div>
+        <div class="node n-future" style="flex:1; min-width:160px;">
+          <div class="node-title">UP Ventures Fund (proposed)</div>
+          <div class="node-sub">Equity-based fund; governance structure under development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <div class="arrow-phase-spacer" style="background:#f0eefe; border-color:#c4b8f8;"></div>
+    <div class="arrow-shared-col">↓</div>
+  </div>
+
+  <!-- CONVERGENCE: Market -->
+  <div class="shared-row">
+    <div class="phase-label-cell" style="background:#f0eefe; border-color:#c4b8f8;">Market</div>
+    <div class="shared-cell">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="node n-shared" style="flex:2; min-width:220px;">
+          <div class="node-title">Commercialization outcome</div>
+          <div class="node-sub">47 licensed technologies; 21 spinoffs; 200 industry agreements target; UPicorn agenda — guided by Open Innovation (Chesbrough) principle</div>
+        </div>
+        <div class="node n-future" style="flex:1; min-width:160px;">
+          <div class="node-title">S&amp;T Parks (proposed)</div>
+          <div class="node-sub">Physical anchor for spinoffs and industry co-location; policy under development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Future additions footer row -->
+  <div style="margin-top:24px; background:#fafaf8; border:1px dashed #bbb; border-radius:8px; padding:14px 16px;">
+    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:#999; margin-bottom:10px;">Additional future / proposed programs</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <div class="node n-future" style="flex:1; min-width:180px;">
+        <div class="node-title">BS Technology Entrepreneurship</div>
+        <div class="node-sub">Proposed undergraduate degree; technology-agnostic; leverages UP multi-domain research base; institutional home under discussion</div>
+      </div>
+      <div class="node n-future" style="flex:1; min-width:180px;">
+        <div class="node-title">Industry-to-research pipeline</div>
+        <div class="node-sub">Structured challenge intake; living capability map of UP faculty expertise; 60–90 day rapid validation stage</div>
+      </div>
+      <div class="node n-future" style="flex:1; min-width:180px;">
+        <div class="node-title">STI direct procurement reform</div>
+        <div class="node-sub">GPPB Circular 01-2026 localization; faster prototype and R&amp;D procurement within UP System</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Sources: Path to a UPicorn Implementation Deck (TTBDO, 2025); UP Midterm Strategy Assessment (April 2026); UP System Tech Transfer Stats as of December 2025.
+  Dashed borders indicate proposed or in-development programs. Current figures reflect programs under the P150M BOR-approved budget, November 2024.
+</div>
+
+
+
+</body></html>
